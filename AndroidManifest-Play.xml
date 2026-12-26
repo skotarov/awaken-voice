@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smurfbg.awakenvoice" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+  <application android:label="Awaken Voice" android:icon="@drawable/ic_voice" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/local_network" android:supportsRtl="true">
+    <activity android:name="com.smurfbg.glasbgtest.TestActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name="com.smurfbg.glasbgtest.CheckDataActivity" android:exported="true" android:noHistory="true"><intent-filter><action android:name="android.speech.tts.engine.CHECK_TTS_DATA"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity>
+    <service android:name="com.smurfbg.glasbgtest.GlasService" android:exported="true" android:label="Awaken Voice">
+      <intent-filter><action android:name="android.intent.action.TTS_SERVICE"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+      <meta-data android:name="android.speech.tts" android:resource="@xml/tts_engine"/>
+    </service>
+  </application>
+</manifest>

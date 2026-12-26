@@ -1,0 +1,7 @@
+Awaken Voice is an independent Android adaptation of BGM TTS 3 Fast.
+The Bulgarian model and stress engine are unchanged. Bulgarian model CC BY 4.0
+(Mony Dochev / BRAIN++, adapted from Sebastian Bodza); browser and stress code MIT.
+ONNX Runtime Web 1.20.1 MIT, with third-party notices.
+English phonemizer replaced with the reproducible GPL-3.0-or-later offline-speech
+build; see vendor/espeak-ng/NOTICE.md. The upstream Glas BG README documents the
+original web demo, not this replacement component.

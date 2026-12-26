@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Glas BG local engine</title>
+<script type="module">
+const w = new Worker(new URL("./js/worker.js", location.href),{type:"module"});
+const report = (msg)=>{ if(window.AndroidBridge) AndroidBridge.status(String(msg)); };
+let active=-1, pending=null;
+function startPending(){if(active!==-1||pending===null)return;const m=pending;pending=null;active=m.id;w.postMessage(m);}
+function bridgePCM(wav,id){
+  const n=16384;
+  for(let offset=0;offset<wav.length;offset+=n){
+    const len=Math.min(n,wav.length-offset), bytes=new Uint8Array(len*2), dv=new DataView(bytes.buffer);
+    for(let i=0;i<len;i++)dv.setInt16(i*2,Math.round(32767*Math.max(-1,Math.min(1,wav[offset+i]))),true);
+    let s="";for(let i=0;i<bytes.length;i+=4096)s+=String.fromCharCode(...bytes.subarray(i,i+4096));
+    if(window.AndroidBridge)AndroidBridge.chunk(id,btoa(s));
+  }
+}
+window.runSpeech=(id,text,voice,speed)=>{pending={type:"synth",id,text,voice,speed,useStress:true,noLex:false};startPending();};
+window.stopSpeech=(id)=>{if(pending?.id===id)pending=null;if(active===id)w.postMessage({type:"cancel",id});};
+w.onmessage=({data:m})=>{
+ if(m.type==="status") report(m.text);
+ if(m.type==="ready"){w.postMessage({type:"stress"});if(window.AndroidBridge)AndroidBridge.ready();}
+ if(m.type==="chunk"&&m.id===active)bridgePCM(m.wav,m.id);
+ if(m.type==="done"&&m.id===active){if(window.AndroidBridge)AndroidBridge.finished(m.id);active=-1;startPending();}
+ if(m.type==="error"){report(m.msg);if(window.AndroidBridge)AndroidBridge.failed(m.id??active,String(m.msg));if(m.id===active){active=-1;startPending();}}
+};
+w.onerror=e=>{if(window.AndroidBridge)AndroidBridge.failed(active,e.message||"Worker error");};
+w.postMessage({type:"init",model:"small",tts:"bgmtts3fq",threads:1});
+</script>
