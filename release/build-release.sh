@@ -11,7 +11,7 @@ java -jar "$SDK/ecj.jar" -source 8 -target 8 -proc:none -nowarn -classpath "$AJ"
 unzip -qo build/proto.apk -d release-base
 mv release-base/AndroidManifest.xml release-base/manifest/AndroidManifest.xml
 cp build/releasedex/classes.dex release-base/dex/
-rm -f build/base.zip Awaken-Voice-1.0-UNSIGNED.aab
+rm -f build/base.zip Awaken-Voice-1.0.1-UNSIGNED.aab
 (cd release-base && zip -q -r ../build/base.zip manifest dex res assets resources.pb)
-java -jar sdk/bundletool.jar build-bundle --modules=build/base.zip --output=Awaken-Voice-1.0-UNSIGNED.aab
-java -jar sdk/bundletool.jar validate --bundle=Awaken-Voice-1.0-UNSIGNED.aab
+java -jar sdk/bundletool.jar build-bundle --modules=build/base.zip --output=Awaken-Voice-1.0.1-UNSIGNED.aab
+java -jar sdk/bundletool.jar validate --bundle=Awaken-Voice-1.0.1-UNSIGNED.aab
