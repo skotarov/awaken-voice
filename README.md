@@ -5,7 +5,7 @@ Awaken Voice is an independent, offline Android text-to-speech (TTS) engine main
 Open Awaken Voice, choose a preferred voice, and preview the sample or your own text. In Android's text-to-speech settings, select Awaken Voice as the preferred engine. Applications may also explicitly select one of the six Bulgarian voices using Android's TTS interface.
 
 ## Build from source
-This archive contains the exact Android source and model assets for the 1.0 release candidate. Use a Java 17+ JDK on Linux with zip/unzip. Place Android SDK platform 36 r02, build-tools 35, ECJ 3.39.0 and bundletool 1.18.2 in the `sdk/` layout: `android-36/android.jar`, `android-15/`, `ecj.jar`, `bundletool.jar`. Download the SDK from Google's official Android repository and the other tools from their upstream repositories. Then run:
+This archive contains the exact Android source and model assets for the 1.0.1 release. Use a Java 17+ JDK on Linux with zip/unzip. Place Android SDK platform 36 r02, build-tools 35, ECJ 3.39.0 and bundletool 1.18.2 in the `sdk/` layout: `android-36/android.jar`, `android-15/`, `ecj.jar`, `bundletool.jar`. Download the SDK from Google's official Android repository and the other tools from their upstream repositories. Then run:
 
 ```sh
 bash release/build-release.sh
@@ -25,4 +25,4 @@ The models and dependencies are included. The separate GPL component's source ar
 Contact: info.smurfbg@gmail.com.
 
 ## Complete corresponding-source archive
-The repository contains the Android integration and selected readable source files. For all model assets, full browser synthesis source, exact license notices, and third-party corresponding-source archives, download the complete ZIP from the v1.0 release.
+The repository contains the Android integration and selected readable source files. For all model assets, full browser synthesis source, exact license notices, and third-party corresponding-source archives, download the complete ZIP from the v1.0.1 release.
